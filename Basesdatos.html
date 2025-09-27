@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <title>Modelo ER - SecureShield</title>
+      <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+      <div class="contenedor">
+
+        <!-- Encabezado -->
+        <header class="encabezado">
+          <img src="imagenes/logo.png" alt="Logo SecureShield" class="logo">
+              <div>
+                  <h1 class="titulo-sitio">SecureShield</h1>
+                  <p class="subtitulo">Protegiendo tu mundo digital</p>
+              </div>
+        </header>
+
+        <!-- Navegación -->
+        <nav class="navegacion">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="Basesdatos.html">BasesDatos</a></li>
+                <li><a href="formulario.html">Formulario</a></li>
+                <li><a href="Java.html">Lógica</a></li>
+                <li><a href="contactos.html">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <!-- Banner -->
+        <section class="banner">
+          <img src="imagenes/banner.png" alt="Banner SecureShield" class="banner-img">
+            <div class="texto-banner">
+                <h2>Modelo Entidad-Relación</h2>
+                <p>Diagrama de la base de datos utilizada en nuestro sistema.</p>
+            </div>
+        </section>
+
+        <!-- Contenido -->
+        <main class="layout">
+          <section class="seccion">
+            <article class="articulo">
+              <h3>Diagrama Entidad-Relación</h3>
+              <p>A continuación se muestra el modelo entidad-relación de la base de datos:</p>
+
+              <!-- Imagen del diagrama -->
+              <div class="er-diagrama">
+                <img src="imagenes/Diagrama SQL.jpg" alt="Modelo Entidad Relación" class="er-img">
+              </div>
+            </article>
+
+            <article class="articulo">
+                <h3>Código SQL - Creación de tablas</h3>
+                <p>Este es el código SQL correspondiente al modelo entidad-relación:</p>
+                    
+                <pre><code>
+                  CREATE DATABASE ciberseguridad_acceso;
+
+                USE ciberseguridad_acceso;
+
+                CREATE TABLE usuarios (
+                    id_usuario INT PRIMARY KEY IDENTITY(1,1),
+                    nombre_usuario VARCHAR(50) NOT NULL UNIQUE, 
+                    contrasena VARCHAR(200) NOT NULL,           
+                    pin INT NOT NULL,                            
+                    tipo_usuario VARCHAR(20) NOT NULL DEFAULT 'estudiante',
+                    fecha_creacion DATETIME DEFAULT GETDATE()
+                );
+
+                CREATE TABLE estudiantes (
+                    id_estudiante INT PRIMARY KEY IDENTITY(1,1),
+                    id_usuario INT NOT NULL UNIQUE,              
+                    nombre_completo VARCHAR(100) NULL,
+                    fecha_registro DATETIME DEFAULT GETDATE(),
+                    CONSTRAINT FK_estudiantes_usuarios FOREIGN KEY (id_usuario)
+                    REFERENCES usuarios(id_usuario)
+                );
+
+                CREATE TABLE notas_estudiante (
+                    id_nota INT PRIMARY KEY IDENTITY(1,1),
+                    id_estudiante INT NOT NULL,
+                    numero_nota INT NOT NULL,  
+                    valor DECIMAL(5,2) NOT NULL,
+                    CONSTRAINT FK_notas_estudiante FOREIGN KEY (id_estudiante)
+                    REFERENCES estudiantes(id_estudiante)
+                );
+
+                CREATE TABLE eventos_acceso (
+                    id_evento INT PRIMARY KEY IDENTITY(1,1),
+                    nombre_usuario VARCHAR(50) NULL, 
+                    id_usuario INT NULL,             
+                    resultado VARCHAR(20) NOT NULL,  
+                    detalle VARCHAR(200) NULL,     
+                    ip_origen VARCHAR(50) NULL,
+                    fecha_evento DATETIME DEFAULT GETDATE(),
+                    CONSTRAINT FK_eventos_usuario FOREIGN KEY (id_usuario)
+                    REFERENCES usuarios(id_usuario)
+                );
+
+                </code></pre>
+            </article>
+          </section>
+
+          <aside class="aside">
+            <div class="card-aside">
+              <h4>Nota</h4>
+              <p>Este diagrama y código muestran las entidades principales y sus relaciones en la base de datos de SecureShield.</p>
+            </div>
+          </aside>
+        </main> 
+          <footer class="pie">
+            © 2025 SecureShield
+          </footer>
+      </div>
+</body>
+</html>
